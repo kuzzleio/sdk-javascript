@@ -43,3 +43,15 @@ jobs:
           projectversion: '${{ steps.get-version.outputs.version }}'
           bomfilename: "./bom.xml"
           autocreate: true
+
+      - name: Publish SBOM to Dependency-Track v5
+        # v5 runs on trial alongside v4: a failed upload must not fail the release
+        continue-on-error: true
+        uses: DependencyTrack/gh-upload-sbom@v3
+        with:
+          serverhostname: ${{ secrets.DEPENDENCYTRACK_V5_HOSTNAME }}
+          apikey: ${{ secrets.DEPENDENCYTRACK_V5_APIKEY }}
+          projectname: 'Kuzzle SDK JavaScript'
+          projectversion: '${{ steps.get-version.outputs.version }}'
+          bomfilename: "./bom.xml"
+          autocreate: true
